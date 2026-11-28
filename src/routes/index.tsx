@@ -1,11 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRight, ArrowUpRight, Check, Compass, Instagram, Layers, LineChart, Mail, MapPin,
   Megaphone, MessageCircle, Phone, Plus, Sparkles, Target, Handshake, Menu, X,
 } from "lucide-react";
 import mark from "@/assets/growventra-mark.png.asset.json";
-import logo from "@/assets/growventra-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,6 +17,10 @@ export const Route = createFileRoute("/")({
 });
 
 const WHATSAPP = "https://wa.me/919344852866?text=Hi%20Growventra%2C%20I%27d%20like%20to%20discuss%20my%20business%20goals.";
+
+const WA_NUMBER = "919344852866";
+const particles = Array.from({ length: 22 }, (_, i) => ({ l: (i * 37) % 100, s: 2 + (i % 3), d: 12 + ((i * 7) % 14), dl: -((i * 5) % 20) }));
+const serviceOptions = ["Digital Marketing", "Social Media Management", "Integrated Growth Package", "Not sure yet"];
 
 const nav = [
   { href: "#about", label: "About" },
@@ -112,44 +115,58 @@ function Header() {
 
 function Index() {
   const [faq, setFaq] = useState<number | null>(0);
+  useEffect(() => {
+    const els = document.querySelectorAll("#top > section:not(:first-of-type) > *");
+    els.forEach((el) => el.classList.add("reveal"));
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
   return (
     <div id="top" className="bg-background text-foreground">
       <Header />
 
       {/* Hero */}
-      <section className="bg-navy-radial relative overflow-hidden pt-20 text-ivory">
-        <div className="pointer-events-none absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "linear-gradient(var(--ivory) 1px, transparent 1px), linear-gradient(90deg, var(--ivory) 1px, transparent 1px)", backgroundSize: "72px 72px" }} />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-6 py-24 lg:grid-cols-[1.25fr_1fr] lg:py-32">
-          <div>
-            <Eyebrow light>Business Growth Partner</Eyebrow>
-            <h1 className="mt-8 text-5xl font-medium leading-[1.05] sm:text-6xl lg:text-7xl">
-              Business Growth & Digital Transformation Consulting
-            </h1>
-            <p className="mt-8 text-lg font-medium text-gold-soft">Your Business. Your Strategy. Our Partnership.</p>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-ivory/70">
-              We help businesses strengthen their digital presence through strategic digital marketing and professional social media management.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-4 font-semibold text-navy-deep shadow-[0_10px_40px_-10px_var(--gold)] transition-transform hover:-translate-y-0.5">
-                Let's Grow Together <ArrowRight className="h-4 w-4" />
-              </a>
-              <a href="#services" className="inline-flex items-center gap-2 rounded-full border border-ivory/25 px-7 py-4 font-semibold text-ivory transition-colors hover:border-gold hover:text-gold">
-                Explore Our Services
-              </a>
-            </div>
-          </div>
-          <div className="relative mx-auto w-full max-w-md">
-            <div className="absolute -inset-6 rounded-full bg-gold/10 blur-3xl" />
-            <div className="relative overflow-hidden rounded-2xl border border-gold/25 shadow-2xl">
-              <img src={logo.url} alt="Growventra — Business Growth & Digital Solutions" className="w-full" />
-            </div>
+      <section className="hero-aurora relative flex min-h-screen flex-col overflow-hidden pt-20 text-ivory">
+        <div className="animate-grid pointer-events-none absolute inset-0 opacity-[0.06] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black,transparent)]" style={{ backgroundImage: "linear-gradient(var(--ivory) 1px, transparent 1px), linear-gradient(90deg, var(--ivory) 1px, transparent 1px)", backgroundSize: "72px 72px" }} />
+        <div className="orb animate-float -left-32 top-24 h-[28rem] w-[28rem] bg-gold/20" />
+        <div className="orb animate-float-rev -right-40 top-1/3 h-[34rem] w-[34rem] bg-navy/70" />
+        <div className="orb animate-float bottom-0 left-1/3 h-72 w-72 bg-gold-soft/10" />
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[46rem] w-[46rem] -translate-x-1/2 -translate-y-1/2">
+          <div className="animate-spin-slow absolute inset-0 rounded-full border border-gold/15 border-t-gold/50" />
+          <div className="animate-spin-slower absolute inset-16 rounded-full border border-dashed border-ivory/10" />
+          <div className="animate-spin-slow absolute inset-32 rounded-full border border-gold/10 border-b-gold/40" />
+        </div>
+        <div className="pointer-events-none absolute inset-0">
+          {particles.map((p, i) => (
+            <span key={i} className="particle" style={{ left: `${p.l}%`, width: p.s, height: p.s, animationDuration: `${p.d}s`, animationDelay: `${p.dl}s` }} />
+          ))}
+        </div>
+        <div className="relative mx-auto flex max-w-5xl flex-1 flex-col items-center justify-center px-6 py-24 text-center">
+          <div className="fade-up flex justify-center" style={{ animationDelay: "0.1s" }}><Eyebrow light>Business Growth Partner</Eyebrow></div>
+          <h1 className="fade-up mt-8 text-5xl font-medium leading-[1.05] sm:text-6xl lg:text-7xl" style={{ animationDelay: "0.3s" }}>
+            Business Growth & <span className="text-shimmer pr-[0.1em] italic">Digital Transformation</span> Consulting
+          </h1>
+          <p className="fade-up mt-8 text-lg font-medium text-gold-soft" style={{ animationDelay: "0.55s" }}>Your Business. Your Strategy. Our Partnership.</p>
+          <p className="fade-up mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-ivory/70" style={{ animationDelay: "0.7s" }}>
+            We help businesses strengthen their digital presence through strategic digital marketing and professional social media management.
+          </p>
+          <div className="fade-up mt-10 flex flex-wrap justify-center gap-4" style={{ animationDelay: "0.9s" }}>
+            <a href="#contact" className="btn-sweep inline-flex items-center gap-2 rounded-full bg-gold px-7 py-4 font-semibold text-navy-deep shadow-[0_10px_40px_-10px_var(--gold)] transition-transform hover:-translate-y-0.5">
+              Let's Grow Together <ArrowRight className="h-4 w-4" />
+            </a>
+            <a href="#services" className="inline-flex items-center gap-2 rounded-full border border-ivory/25 bg-ivory/5 px-7 py-4 font-semibold text-ivory backdrop-blur-sm transition-colors hover:border-gold hover:text-gold">
+              Explore Our Services
+            </a>
           </div>
         </div>
-        <div className="relative border-t border-ivory/10">
+        <div className="fade-up relative border-t border-ivory/10 bg-navy-deep/40 backdrop-blur-sm" style={{ animationDelay: "1.1s" }}>
           <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-6 md:grid-cols-4">
             {["Meta Ads", "Google Ads", "Social Media", "Content & Reels"].map((x) => (
-              <div key={x} className="flex items-center gap-3 py-6 text-sm font-medium text-ivory/60">
-                <span className="h-1.5 w-1.5 rounded-full bg-gold" /> {x}
+              <div key={x} className="flex items-center justify-center gap-3 py-6 text-sm font-medium text-ivory/60">
+                <span className="h-1.5 w-1.5 rounded-full bg-gold shadow-[0_0_10px_var(--gold)]" /> {x}
               </div>
             ))}
           </div>
@@ -314,11 +331,9 @@ function Index() {
               <Eyebrow light>Contact Us</Eyebrow>
               <h2 className="mt-6 text-4xl font-medium leading-tight sm:text-5xl">Ready to Take Your Business <span className="text-gold-gradient italic">Forward?</span></h2>
               <p className="mt-6 text-lg text-ivory/70">Let's discuss your business goals and find the right digital growth approach.</p>
-              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="mt-10 inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 font-semibold text-navy-deep shadow-[0_10px_40px_-10px_var(--gold)] transition-transform hover:-translate-y-0.5">
-                <MessageCircle className="h-5 w-5" /> Let's Talk on WhatsApp
-              </a>
+              <ContactForm />
             </div>
-            <ul className="grid gap-4 self-center">
+            <ul className="grid gap-4 self-start">
               {[
                 { icon: Mail, l: "Email", v: "growventra@gmail.com", h: "mailto:growventra@gmail.com" },
                 { icon: Phone, l: "Phone", v: "+91 93448 52866", h: "tel:+919344852866" },
@@ -367,5 +382,44 @@ function Index() {
         </div>
       </footer>
     </div>
+  );
+}
+
+function ContactForm() {
+  const [error, setError] = useState<string | null>(null);
+  const field = "w-full rounded-xl border border-ivory/15 bg-ivory/5 px-4 py-3 text-ivory placeholder:text-ivory/35 outline-hidden transition-colors focus:border-gold focus:bg-ivory/10";
+  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const get = (k: string) => String(f.get(k) ?? "").trim();
+    const name = get("name"), service = get("service"), req = get("requirement"), time = get("time");
+    if (!name || !service || !req || !time) return setError("Please fill in all fields.");
+    if (name.length > 100 || req.length > 1000 || time.length > 100) return setError("Some entries are too long.");
+    setError(null);
+    const text = `Hi Growventra,\n\nName: ${name}\nService: ${service}\nRequirement: ${req}\nBest time to talk: ${time}`;
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  };
+  return (
+    <form onSubmit={onSubmit} className="mt-10 grid gap-4 rounded-2xl border border-gold/20 bg-navy-deep/40 p-6 backdrop-blur-sm" noValidate>
+      <label className="grid gap-2 text-sm text-ivory/70">Your Name
+        <input name="name" maxLength={100} placeholder="Full name" className={field} />
+      </label>
+      <label className="grid gap-2 text-sm text-ivory/70">Service You're Interested In
+        <select name="service" defaultValue="" className={`${field} [&>option]:bg-navy-deep`}>
+          <option value="" disabled>Choose a service</option>
+          {serviceOptions.map((o) => <option key={o} value={o}>{o}</option>)}
+        </select>
+      </label>
+      <label className="grid gap-2 text-sm text-ivory/70">Your Requirement
+        <textarea name="requirement" rows={3} maxLength={1000} placeholder="Tell us about your business and goals" className={field} />
+      </label>
+      <label className="grid gap-2 text-sm text-ivory/70">Best Time to Talk
+        <input name="time" maxLength={100} placeholder="e.g. Weekdays, 4–6 PM" className={field} />
+      </label>
+      {error && <p className="text-sm text-gold-soft">{error}</p>}
+      <button type="submit" className="btn-sweep mt-2 inline-flex items-center justify-center gap-3 rounded-full bg-gold px-8 py-4 font-semibold text-navy-deep shadow-[0_10px_40px_-10px_var(--gold)] transition-transform hover:-translate-y-0.5">
+        <MessageCircle className="h-5 w-5" /> Send on WhatsApp
+      </button>
+    </form>
   );
 }
