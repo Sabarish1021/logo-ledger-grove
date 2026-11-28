@@ -151,7 +151,7 @@ function Index() {
           ))}
         </div>
         <div className="relative mx-auto flex max-w-5xl flex-1 flex-col items-center justify-center px-5 py-16 text-center sm:px-6 sm:py-24">
-          <div className="fade-up flex justify-center" style={{ animationDelay: "0.1s" }}><Eyebrow light>Business Growth Partner</Eyebrow></div>
+          <div className="fade-up flex justify-center" style={{ animationDelay: "0.1s" }}><Eyebrow light>BUSINESS GROWTH PARTNER</Eyebrow></div>
           <h1 className="fade-up mt-8 text-3xl font-medium leading-[1.08] sm:text-6xl lg:text-7xl" style={{ animationDelay: "0.3s" }}>
             Business Growth & <span className="text-shimmer pr-[0.1em] italic">Digital Transformation</span> Consulting
           </h1>
