@@ -2,9 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
   ArrowRight, ArrowUpRight, Check, Compass, Instagram, Layers, LineChart, Mail, MapPin,
-  Megaphone, MessageCircle, Phone, Plus, Sparkles, Target, Handshake, Menu, X,
+  Megaphone, MessageCircle, Phone, Plus, Sparkles, Target, Handshake, Menu, X, Eye, Rocket, Linkedin,
 } from "lucide-react";
-import mark from "@/assets/growventra-mark.png.asset.json";
+import mark from "@/assets/growventra-mark-transparent.png.asset.json";
+import howImg from "@/assets/how-we-work.jpg";
+import growthImg from "@/assets/growth360.jpg";
+import whoImg from "@/assets/who-we-work-with.jpg";
+import visionImg from "@/assets/vision.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,12 +22,15 @@ export const Route = createFileRoute("/")({
 
 const WHATSAPP = "https://wa.me/919344852866?text=Hi%20Growventra%2C%20I%27d%20like%20to%20discuss%20my%20business%20goals.";
 
+const LINKEDIN = "https://www.linkedin.com/company/growventra";
+const EMAIL2 = "sabarishaktivel@gmail.com";
 const WA_NUMBER = "919344852866";
 const particles = Array.from({ length: 22 }, (_, i) => ({ l: (i * 37) % 100, s: 2 + (i % 3), d: 12 + ((i * 7) % 14), dl: -((i * 5) % 20) }));
 const serviceOptions = ["Digital Marketing", "Social Media Management", "Integrated Growth Package", "Not sure yet"];
 
 const nav = [
   { href: "#about", label: "About" },
+  { href: "#vision", label: "Vision" },
   { href: "#services", label: "Services" },
   { href: "#approach", label: "Approach" },
   { href: "#faq", label: "FAQ" },
@@ -87,7 +94,7 @@ function Header() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-ivory/10 bg-navy-deep/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-20 sm:px-6">
         <a href="#top" className="flex items-center gap-3">
-          <img src={mark.url} alt="" className="h-9 w-9 rounded-md object-cover sm:h-11 sm:w-11" />
+          <img src={mark.url} alt="" className="h-9 w-9 object-contain drop-shadow-[0_0_12px_var(--gold)] sm:h-11 sm:w-11" />
           <span className="font-display text-lg sm:text-xl font-semibold tracking-[0.12em] text-ivory">GROWVENTRA</span>
         </a>
         <nav className="hidden items-center gap-10 md:flex">
@@ -204,6 +211,45 @@ function Index() {
         </div>
       </section>
 
+      {/* Vision & Mission */}
+      <section id="vision" className="relative overflow-hidden bg-navy-deep py-20 text-ivory sm:py-28">
+        <div className="orb animate-float -right-32 top-10 h-96 w-96 bg-gold/15" />
+        <div className="relative mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:items-center">
+          <div className="img-frame group relative aspect-[4/5] overflow-hidden rounded-3xl sm:aspect-[4/3] lg:aspect-[4/5]">
+            <img src={visionImg} alt="Looking out over the city at sunrise" loading="lazy" width={1024} height={1024} className="h-full w-full object-cover transition-transform duration-[1.5s] group-hover:scale-105" />
+            <div className="absolute inset-0 bg-linear-to-t from-navy-deep via-navy-deep/20 to-transparent" />
+            <p className="absolute bottom-6 left-6 right-6 font-display text-2xl italic text-gold-soft sm:text-3xl">Beyond Posting. Focused on Growth.</p>
+          </div>
+          <div>
+            <Eyebrow light>Vision & Mission</Eyebrow>
+            <h2 className="mt-6 text-3xl font-medium leading-tight sm:text-5xl">Where we're headed, <span className="text-gold-gradient italic">and why.</span></h2>
+            <div data-stagger className="mt-10 grid gap-5">
+              {[
+                { icon: Eye, k: "Our Vision", t: "To be the trusted growth partner for ambitious businesses, helping them build a strong, lasting digital presence." },
+                { icon: Rocket, k: "Our Mission", t: "To combine clear strategy, creative content and performance-focused marketing so every business we work with can connect with its audience and grow with confidence." },
+              ].map((v) => (
+                <div key={v.k} className="glow-card group rounded-2xl border border-ivory/10 bg-ivory/5 p-6 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:border-gold/50 sm:p-8">
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gold text-navy-deep transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110"><v.icon className="h-5 w-5" /></div>
+                    <h3 className="text-2xl font-medium">{v.k}</h3>
+                  </div>
+                  <p className="mt-4 leading-relaxed text-ivory/70">{v.t}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Marquee */}
+      <div className="overflow-hidden border-y border-gold/30 bg-gold py-4 text-navy-deep">
+        <div className="animate-marquee flex w-max gap-10 whitespace-nowrap font-display text-lg italic sm:text-2xl">
+          {[0, 1].flatMap((n) => ["Strategy", "Creative Content", "Meta Ads", "Google Ads", "Reels & Short-Form", "Lead Generation", "Growth360™"].map((x) => (
+            <span key={`${n}-${x}`} className="flex items-center gap-10">{x}<Sparkles className="h-4 w-4" /></span>
+          )))}
+        </div>
+      </div>
+
       {/* Services */}
       <section id="services" className="bg-secondary py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-6">
@@ -243,10 +289,20 @@ function Index() {
       {/* Growth360 */}
       <section id="approach" className="bg-navy-radial py-20 text-ivory sm:py-28">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="max-w-2xl">
-            <Eyebrow light>Our Approach</Eyebrow>
-            <h2 className="mt-6 text-3xl font-medium leading-tight sm:text-5xl">The Growventra <span className="text-gold-gradient italic">Growth360™</span></h2>
-            <p className="mt-6 text-lg text-ivory/70">A structured approach to understanding, planning, executing and improving your digital growth.</p>
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div>
+              <Eyebrow light>Our Approach</Eyebrow>
+              <h2 className="mt-6 text-3xl font-medium leading-tight sm:text-5xl">The Growventra <span className="text-gold-gradient italic">Growth360™</span></h2>
+              <p className="mt-6 text-lg text-ivory/70">A structured approach to understanding, planning, executing and improving your digital growth.</p>
+            </div>
+            <div className="img-frame group relative aspect-[16/10] overflow-hidden rounded-3xl">
+              <img src={growthImg} alt="Marketing performance dashboards" loading="lazy" width={1024} height={1024} className="h-full w-full object-cover transition-transform duration-[1.5s] group-hover:scale-105" />
+              <div className="absolute inset-0 bg-linear-to-tr from-navy-deep/70 to-transparent" />
+              <div className="absolute bottom-5 left-5 flex h-20 w-20 items-center justify-center rounded-full border border-gold/60 bg-navy-deep/70 backdrop-blur-sm">
+                <span className="animate-spin-slow absolute inset-1 rounded-full border-t-2 border-gold" />
+                <span className="font-display text-xl text-gold">360°</span>
+              </div>
+            </div>
           </div>
           <div data-stagger="zoom" className="mt-12 grid gap-px overflow-hidden sm:mt-16 rounded-2xl border border-ivory/10 bg-ivory/10 md:grid-cols-2 lg:grid-cols-4">
             {growth.map((g, i) => (
@@ -284,13 +340,17 @@ function Index() {
             <div>
               <Eyebrow>How We Work</Eyebrow>
               <p className="mt-6 text-lg text-muted-foreground">A clear and collaborative process from the first conversation to ongoing optimisation.</p>
+              <div className="img-frame group relative mt-8 aspect-[4/3] overflow-hidden rounded-3xl shadow-xl">
+                <img src={howImg} alt="The team planning a marketing strategy" loading="lazy" width={1024} height={1024} className="h-full w-full object-cover transition-transform duration-[1.5s] group-hover:scale-105" />
+              </div>
             </div>
-            <ol data-stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <ol data-stagger className="grid gap-4 sm:grid-cols-2">
               {steps.map((s, i) => (
-                <li key={s} className="relative rounded-xl border border-border bg-card p-6 transition-all duration-500 hover:-translate-y-1 hover:border-gold hover:shadow-lg">
+                <li key={s} className="glow-card relative rounded-2xl border border-border bg-card p-6 sm:p-8 transition-all duration-500 hover:-translate-y-1 hover:border-gold hover:shadow-lg">
                   <span className="text-xs font-bold tracking-widest text-gold">STEP {i + 1}</span>
-                  <p className="mt-3 font-display text-lg font-medium text-navy">{s}</p>
-                  {i < steps.length - 1 && <ArrowRight className="absolute -right-3 top-1/2 hidden h-5 w-5 -translate-y-1/2 rounded-full bg-gold p-0.5 text-navy-deep lg:block" />}
+                  <span className="absolute right-6 top-4 font-display text-6xl text-gold/15">0{i + 1}</span>
+                  <p className="mt-3 font-display text-2xl font-medium text-navy">{s}</p>
+                  <span className="mt-6 block h-0.5 w-10 bg-gold transition-all duration-500 group-hover:w-20" />
                 </li>
               ))}
             </ol>
@@ -299,12 +359,18 @@ function Index() {
       </section>
 
       {/* Who */}
-      <section className="mx-auto max-w-7xl px-6 py-20 sm:py-28">
+      <section className="mx-auto grid max-w-7xl gap-12 px-6 py-20 sm:py-28 lg:grid-cols-[1fr_1.3fr] lg:items-center">
+        <div className="img-frame group relative aspect-square overflow-hidden rounded-3xl shadow-2xl">
+          <img src={whoImg} alt="A business owner in her store" loading="lazy" width={1024} height={1024} className="h-full w-full object-cover transition-transform duration-[1.5s] group-hover:scale-105" />
+        </div>
+        <div>
         <Eyebrow>Who We Work With</Eyebrow>
+        <h2 className="mt-6 text-3xl font-medium leading-tight text-navy sm:text-5xl">Businesses ready to <span className="italic text-gold">grow.</span></h2>
         <div data-stagger="zoom" className="mt-10 flex flex-wrap gap-3">
           {clients.map((c) => (
             <span key={c} className="rounded-full border border-navy/15 bg-card px-4 py-2.5 font-display text-base text-navy transition-colors sm:px-6 sm:py-3 hover:border-gold hover:bg-gold/10 sm:text-xl">{c}</span>
           ))}
+        </div>
         </div>
       </section>
 
@@ -343,7 +409,10 @@ function Index() {
               {[
                 { icon: Mail, l: "Email", v: "growventra@gmail.com", h: "mailto:growventra@gmail.com" },
                 { icon: Phone, l: "Phone", v: "+91 93448 52866", h: "tel:+919344852866" },
+                { icon: Mail, l: "Email", v: EMAIL2, h: `mailto:${EMAIL2}` },
                 { icon: Instagram, l: "Instagram", v: "@growventra", h: "https://instagram.com/growventra" },
+                { icon: Linkedin, l: "LinkedIn", v: "Growventra", h: LINKEDIN },
+                { icon: MessageCircle, l: "WhatsApp", v: "Chat with us", h: WHATSAPP },
                 { icon: MapPin, l: "Location", v: "Hosur, Tamil Nadu, India" },
               ].map((c) => {
                 const inner = (
@@ -356,7 +425,7 @@ function Index() {
                   </>
                 );
                 const cls = "flex items-center gap-4 rounded-2xl border border-ivory/10 bg-ivory/5 p-4 transition-all duration-300 hover:translate-x-1 hover:border-gold/50 sm:gap-5 sm:p-5";
-                return <li key={c.l}>{c.h ? <a href={c.h} target={c.h.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className={cls}>{inner}</a> : <div className={cls}>{inner}</div>}</li>;
+                return <li key={c.l + c.v}>{c.h ? <a href={c.h} target={c.h.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className={cls}>{inner}</a> : <div className={cls}>{inner}</div>}</li>;
               })}
             </ul>
           </div>
@@ -369,7 +438,7 @@ function Index() {
           <div className="flex flex-col justify-between gap-10 md:flex-row">
             <div>
               <div className="flex items-center gap-3">
-                <img src={mark.url} alt="" className="h-12 w-12 rounded-md object-cover" />
+                <img src={mark.url} alt="" className="h-12 w-12 object-contain" />
                 <span className="font-display text-2xl font-semibold tracking-[0.12em]">GROWVENTRA</span>
               </div>
               <p className="mt-6 font-display text-xl italic text-gold">Beyond Posting. Focused on Growth.</p>
@@ -377,11 +446,17 @@ function Index() {
             </div>
             <div className="text-sm text-ivory/60 md:text-right">
               <p>Digital Marketing &nbsp;|&nbsp; Social Media Management &nbsp;|&nbsp; Integrated Growth Package</p>
-              <div className="mt-6 flex gap-6 md:justify-end">
-                <a href="mailto:growventra@gmail.com" className="hover:text-gold">Email</a>
-                <a href="https://instagram.com/growventra" target="_blank" rel="noreferrer" className="hover:text-gold">Instagram</a>
-                <a href={WHATSAPP} target="_blank" rel="noreferrer" className="hover:text-gold">WhatsApp</a>
+              <div className="mt-6 flex gap-3 md:justify-end">
+                {[
+                  { I: Mail, h: "mailto:growventra@gmail.com", l: "Email" },
+                  { I: Instagram, h: "https://instagram.com/growventra", l: "Instagram" },
+                  { I: Linkedin, h: LINKEDIN, l: "LinkedIn" },
+                  { I: MessageCircle, h: WHATSAPP, l: "WhatsApp" },
+                ].map(({ I, h, l }) => (
+                  <a key={l} href={h} aria-label={l} target={h.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full border border-ivory/20 text-ivory/80 transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:bg-gold hover:text-navy-deep"><I className="h-4 w-4" /></a>
+                ))}
               </div>
+              <p className="mt-4"><a href={`mailto:${EMAIL2}`} className="hover:text-gold">{EMAIL2}</a></p>
             </div>
           </div>
           <div className="mt-12 border-t border-ivory/10 pt-8 text-sm text-ivory/40">© Growventra. All Rights Reserved.</div>
