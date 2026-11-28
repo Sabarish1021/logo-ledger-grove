@@ -123,8 +123,7 @@ function Index() {
           <div>
             <Eyebrow light>Business Growth Partner</Eyebrow>
             <h1 className="mt-8 text-5xl font-medium leading-[1.05] sm:text-6xl lg:text-7xl">
-              Beyond Posting.<br />
-              <span className="text-gold-gradient italic">Focused on Growth.</span>
+              Business Growth & Digital Transformation Consulting
             </h1>
             <p className="mt-8 text-lg font-medium text-gold-soft">Your Business. Your Strategy. Our Partnership.</p>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-ivory/70">
