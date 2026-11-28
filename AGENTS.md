@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Brand colours live as tokens (navy, navy-deep, gold, gold-soft, ivory) in src/styles.css; use those classes, not raw colours. Why: one settled palette from the logo.
+- Logo images are Lovable Assets pointers in src/assets. Why: keep binaries out of the repo.
